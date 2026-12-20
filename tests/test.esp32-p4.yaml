@@ -1,0 +1,73 @@
+# Compile test: ESP32-P4 with a 1024x600 MIPI-DSI panel, LVGL and p4_video (no network needed)
+esphome:
+  name: p4-video-test
+
+esp32:
+  variant: esp32p4
+  engineering_sample: true
+  flash_size: 16MB
+  framework:
+    type: esp-idf
+
+psram:
+  speed: 200MHz
+
+logger:
+
+external_components:
+  - source:
+      type: local
+      path: ../components
+
+esp_ldo:
+  - channel: 3
+    voltage: 2.5V
+
+display:
+  - platform: mipi_dsi
+    id: lcd
+    model: WAVESHARE-ESP32-P4-WIFI6-TOUCH-LCD-7B
+    dimensions:
+      width: 1024
+      height: 600
+    color_depth: 16
+    update_interval: never
+    auto_clear_enabled: false
+
+lvgl:
+  displays: lcd
+  top_layer:
+    widgets:
+      - obj:
+          id: video_area
+          width: 1024
+          height: 600
+          bg_color: 0x000000
+          border_width: 0
+          radius: 0
+          pad_all: 0
+          hidden: true
+          on_click:
+            - p4_video.stop: player
+
+p4_video:
+  id: player
+  container: video_area
+  fps: 15
+  on_start:
+    - logger.log: "Video started"
+  on_end:
+    - logger.log: "Video ended"
+
+button:
+  - platform: template
+    name: "Play test video"
+    on_press:
+      - p4_video.play:
+          id: player
+          file: file:///sdcard/video/test.mjpeg
+          repeat: true
+      - if:
+          condition: p4_video.is_playing
+          then:
+            - logger.log: "playing"
