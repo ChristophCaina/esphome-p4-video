@@ -291,6 +291,7 @@ void P4Video::run_file_() {
           eof = false;
           len = 0;
           scan = 2;
+          vTaskDelay(1);  // give other tasks a turn at every rewind
           continue;
         }
         break;
