@@ -77,7 +77,7 @@ Use the same frame rate as `fps:`. Sound is not played yet.
 
 ## Requirements
 
-- ESP32-P4 with PSRAM, ESP-IDF framework, ESPHome 2026.12 or newer
+- ESP32-P4 with PSRAM, ESP-IDF framework, ESPHome 2026.12 or newer (CI: 2026.12.2)
 - LVGL with 16-bit colour
 
 ## License

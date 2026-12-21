@@ -12,7 +12,7 @@ on:
         default: ""
 
 env:
-  ESPHOME_VERSION: ${{ inputs.esphome || '2026.12.1' }}
+  ESPHOME_VERSION: ${{ inputs.esphome || '2026.12.2' }}
 
 concurrency:
   group: build-${{ github.ref }}
