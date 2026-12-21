@@ -36,7 +36,7 @@ void P4Video::setup() {
 
   jpeg_decode_memory_alloc_cfg_t out_cfg{};
   out_cfg.buffer_direction = JPEG_DEC_ALLOC_OUTPUT_BUFFER;
-  const size_t out_wanted = align16(this->max_width_) * align16(this->max_height_) * 2;
+  const size_t out_wanted = static_cast<size_t>(align16(this->max_width_)) * align16(this->max_height_) * 2;
   for (auto &buf : this->out_buf_)
     buf = static_cast<uint8_t *>(jpeg_alloc_decoder_mem(out_wanted, &out_cfg, &this->out_size_));
 
