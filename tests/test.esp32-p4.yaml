@@ -46,7 +46,6 @@ lvgl:
           border_width: 0
           radius: 0
           pad_all: 0
-          hidden: true
           on_click:
             - p4_video.stop: player
 
@@ -71,3 +70,7 @@ button:
           condition: p4_video.is_playing
           then:
             - logger.log: "playing"
+  - platform: template
+    name: "Pause test video"
+    on_press:
+      - lambda: id(player).toggle_pause();
