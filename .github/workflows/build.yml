@@ -11,6 +11,9 @@ on:
         required: false
         default: ""
 
+permissions:
+  contents: read
+
 env:
   ESPHOME_VERSION: ${{ inputs.esphome || '2026.12.2' }}
 

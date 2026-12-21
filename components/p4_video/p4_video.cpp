@@ -256,6 +256,8 @@ void P4Video::run_file_() {
   // frame times in microseconds, so 24 fps really is 41.67 ms and not a rounded 41 ms
   const int64_t period_us = 1000000 / this->fps_;
   int64_t next_us = esp_timer_get_time();
+  // a pass through the file found at least one frame; without one, repeating would spin forever
+  bool frame_in_pass = false;
 
   while (!this->stop_request_.load()) {
     // A frame starts with the JPEG start marker FF D8; drop anything before it
@@ -280,7 +282,12 @@ void P4Video::run_file_() {
     if (end == 0) {
       scan = len > 3 ? len - 1 : 2;
       if (eof) {
+        if (this->repeat_ && !frame_in_pass) {
+          ESP_LOGW(TAG, "No JPEG frame in the file, repeat stopped");
+          break;
+        }
         if (this->repeat_ && fseek(file, 0, SEEK_SET) == 0) {
+          frame_in_pass = false;
           eof = false;
           len = 0;
           scan = 2;
@@ -306,6 +313,8 @@ void P4Video::run_file_() {
       len += got;
       continue;
     }
+
+    frame_in_pass = true;
 
     // Wait until the main loop has shown the previous frame; then the other buffer is free
     while (this->ready_frame_.load() != NO_FRAME && !this->stop_request_.load())
